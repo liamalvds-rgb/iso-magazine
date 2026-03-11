@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ISO Magazine</title>
+    <link rel="icon" type="image/png" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/logo_ISO.svg" alt="ISO Logo"> </div>
+            </a>
+        <nav class="nav-links">
+            <a href="mis-ediciones.html">MIS EDICIONES</a>
+            <a href="portadas.html">PORTADAS</a>
+            <a href="galeria.html">GALERÍA</a>
+            <a href="tienda.html">TIENDA</a>
+            <a href="suscribirse.html" class="btn-suscribirse">SUSCRIBIRSE</a>
+            <a href="carrito.html" class="cart-icon" aria-label="Carrito de compras"><i class="fa-solid fa-cart-shopping"></i></a>
+        </nav>
+    </header>
+
+    <section class="hero-section container">
+    
+    <a href="primera-edicion.html" class="hero-card-button-link">
+        <div class="hero-card">
+            <div class="hero-content">
+                <h1>PRIMERA EDICIÓN</h1>
+                <p>EDICIÓN LIMITADA. EL BÁSQUET QUE NO CADUCA</p>
+            </div>
+        </div>
+    </a>
+    <img src="assets/chucho.webp" alt="Jugador saltando" class="hero-player-out-of-bounds">
+</section>
+
+    <section class="intro-text container">
+        <h2>EL NIVEL SE JUEGA AQUÍ</h2>
+        <p>La única fuente que narra la mentalidad, el ascenso y el impacto cultural de los 8 Grandes en México. Esto no es cobertura. Es el archivo del legado.</p>
+    </section>
+
+    <section class="carousel-section container">
+    <button class="nav-arrow prev-arrow" id="btnPrev">❮</button>
+    
+    <div class="carousel-track" id="track">
+        
+        <a href="articulo-liderazgo.html" class="article-card" style="background-image: url('assets/articulo1.jpg');">
+            <div class="card-overlay"></div>
+            <div class="card-info">
+                <h3>EL LIDERAZGO NO PIDE PERMISO</h3>
+                <p>El estándar que la próxima generación femenil tendrá que alcanzar.</p>
+            </div>
+        </a>
+        
+        <a href="articulo-temporada.html" class="article-card" style="background-image: url('assets/articulo2.PNG');">
+            <div class="card-overlay"></div>
+            <div class="card-info">
+                <h3>LA TEMPORADA SOÑADA</h3>
+                <p>La tensión fuera de la duela es el único marcador que importa.</p>
+            </div>
+        </a>
+
+        <a href="articulo-esquema.html" class="article-card" style="background-image: url('assets/articulo3.jpg');">
+            <div class="card-overlay"></div>
+            <div class="card-info">
+                <h3>ROMPE EL ESQUEMA</h3>
+                <p>La jugada que transformó el destino de campeonato.</p>
+            </div>
+        </a>
+        
+    </div>
+
+    <button class="nav-arrow next-arrow" id="btnNext">❯</button>
+</section>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            
+            <div class="footer-brand">
+                <img src="assets/Iso_logo_O_blanco.svg" alt="ISO Logo Blanco" class="footer-logo">
+                <h2>Contáctanos</h2>
+                <div class="social-icons">
+    <a href="https://www.facebook.com/profile.php?id=61574200675728" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    
+    <a href="https://www.youtube.com/@ISOMagzn" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    
+    <a href="https://wa.me/525579203965" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    
+    <a href="https://www.instagram.com/iso.mgzn/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+</div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4>¿Necesitas contactarnos?</h4>
+                    <a href="#">Colaboraciones</a>
+                    <a href="https://wa.me/525579203965" target="_blank">WhatsApp</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Sobre ISO Magazine</h4>
+                    <a href="#">Nuestra historia</a>
+                    <a href="#">Patrocinios</a>
+                </div>
+                <div class="footer-col">
+                    <h4>De tu interés</h4>
+                    <a href="#">Últimas noticias</a>
+                    <a href="#">Blog de diseño</a>
+                    <a href="#">Nuestra edición</a>
+                    <a href="#">Puntos de venta</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 ISO Magazine. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const track = document.getElementById('track');
+        const btnNext = document.getElementById('btnNext');
+        const btnPrev = document.getElementById('btnPrev');
+
+        btnNext.addEventListener('click', () => {
+            // Animamos el movimiento hacia la izquierda
+            track.style.transition = 'transform 0.4s ease-in-out';
+            track.style.transform = `translateX(-370px)`; // Ancho de tarjeta + espacio (gap)
+
+            // Cuando termina de moverse, pasamos la primera tarjeta al final
+            setTimeout(() => {
+                track.style.transition = 'none'; // Quitamos animación un segundo
+                track.style.transform = 'translateX(0)'; // Regresamos la banda a su lugar
+                track.appendChild(track.firstElementChild); // Movemos el HTML
+            }, 400); // 400ms = 0.4s
+        });
+
+        btnPrev.addEventListener('click', () => {
+            // Pasamos la última tarjeta al principio
+            track.prepend(track.lastElementChild); 
+            // Engañamos al ojo moviendo la banda a la izquierda sin animación
+            track.style.transition = 'none';
+            track.style.transform = `translateX(-370px)`;
+
+            // Un milisegundo después, animamos el regreso a la posición original
+            setTimeout(() => {
+                track.style.transition = 'transform 0.4s ease-in-out';
+                track.style.transform = 'translateX(0)';
+            }, 10);
+        });
+    </script>
+</body>
+</html>
+
+</body>
+</html>

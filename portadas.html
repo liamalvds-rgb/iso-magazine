@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portadas | ISO Magazine</title>
+    <link rel="icon" type="image/png" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html"><img src="assets/logo_ISO.svg" alt="ISO Logo"></a>
+        </div>
+        <nav class="nav-links">
+            <a href="mis-ediciones.html">MIS EDICIONES</a>
+            <a href="portadas.html">PORTADAS</a>
+            <a href="galeria.html">GALERÍA</a>
+            <a href="tienda.html">TIENDA</a>
+            <a href="suscribirse.html" class="btn-suscribirse">SUSCRIBIRSE</a>
+            <a href="carrito.html" class="cart-icon" aria-label="Carrito de compras"><i class="fa-solid fa-cart-shopping"></i></a>
+        </nav>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <a href="index.html">Inicio</a> <span class="separator">/</span> 
+            <span class="current">Portadas</span>
+        </div>
+    </div>
+
+    <section class="portadas-header-section container">
+        <h1>PORTADAS ISO</h1>
+        <p>El archivo visual del básquetbol en México. Explora nuestras ediciones.</p>
+    </section>
+
+    <section class="portadas-grid container">
+        
+        <div class="portada-card" 
+             data-img="assets/01.png" 
+             data-title="EDICIÓN 00: EL INICIO" 
+             data-desc="La única fuente que narra la mentalidad, el ascenso y el impacto cultural de los 8 Grandes en México. Esto no es cobertura. Es el archivo del legado.">
+            <img src="assets/01.png" alt="Portada Edición 00">
+            <div class="portada-info">
+                <span class="portada-numero">00</span>
+                <h3>PRIMERA EDICIÓN</h3>
+            </div>
+        </div>
+
+        <div class="portada-card" 
+             data-img="assets/02.png" 
+             data-title="EDICIÓN 01: EL LIDERAZGO" 
+             data-desc="El estándar que la próxima generación femenil tendrá que alcanzar. Entrevistas exclusivas, análisis táctico y la tensión fuera de la duela.">
+            <img src="assets/02.png" alt="Portada Edición 01">
+            <div class="portada-info">
+                <span class="portada-numero">01</span>
+                <h3>EL LIDERAZGO NO PIDE PERMISO</h3>
+            </div>
+        </div>
+
+    </section>
+
+    <div class="overlay-modal" id="coverModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <div class="modal-body">
+                <div class="modal-img-container">
+                    <img id="modalImg" src="" alt="Portada ampliada">
+                </div>
+                <div class="modal-text-container">
+                    <h2 id="modalTitle">Título de la Edición</h2>
+                    <p id="modalDesc">Descripción completa de la edición irá aquí.</p>
+                    <a href="#" class="btn-suscribirse" style="display: inline-block; margin-top: 20px;">IR A LA TIENDA</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            
+            <div class="footer-brand">
+                <img src="assets/Iso_logo_O_blanco.svg" alt="ISO Logo Blanco" class="footer-logo">
+                <h2>Contáctanos</h2>
+                <div class="social-icons">
+    <a href="https://www.facebook.com/profile.php?id=61574200675728" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    
+    <a href="https://www.youtube.com/@ISOMagzn" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    
+    <a href="https://wa.me/525579203965" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    
+    <a href="https://www.instagram.com/iso.mgzn/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+</div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4>¿Necesitas contactarnos?</h4>
+                    <a href="#">Colaboraciones</a>
+                    <a href="https://wa.me/525579203965" target="_blank">WhatsApp</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Sobre ISO Magazine</h4>
+                    <a href="#">Nuestra historia</a>
+                    <a href="#">Patrocinios</a>
+                </div>
+                <div class="footer-col">
+                    <h4>De tu interés</h4>
+                    <a href="#">Últimas noticias</a>
+                    <a href="#">Blog de diseño</a>
+                    <a href="#">Nuestra edición</a>
+                    <a href="#">Puntos de venta</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 ISO Magazine. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('coverModal');
+        const closeModal = document.getElementById('closeModal');
+        const cards = document.querySelectorAll('.portada-card');
+        
+        // Elementos a actualizar dentro del modal
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+
+        // Abrir modal al hacer clic en una portada
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Tomamos la info de los atributos 'data-'
+                modalImg.src = card.getAttribute('data-img');
+                modalTitle.textContent = card.getAttribute('data-title');
+                modalDesc.textContent = card.getAttribute('data-desc');
+                
+                // Mostramos el modal
+                modal.classList.add('active');
+            });
+        });
+
+        // Cerrar modal con la X
+        closeModal.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        // Cerrar modal dando clic afuera de la caja blanca
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>

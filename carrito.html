@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito | ISO Magazine</title>
+    <link rel="icon" type="image/png" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html"><img src="assets/logo_ISO.svg" alt="ISO Logo"></a>
+        </div>
+        <nav class="nav-links">
+            <a href="mis-ediciones.html">MIS EDICIONES</a>
+            <a href="portadas.html">PORTADAS</a>
+            <a href="galeria.html">GALERÍA</a>
+            <a href="tienda.html">TIENDA</a>
+            <a href="suscribirse.html" class="btn-suscribirse">SUSCRIBIRSE</a>
+            <a href="carrito.html" class="cart-icon" aria-label="Carrito de compras"><i class="fa-solid fa-cart-shopping"></i></a>
+        </nav>
+    </header>
+
+    <div class="breadcrumbs">
+        <div class="container">
+            <a href="index.html">Inicio</a> <span class="separator">/</span> 
+            <a href="tienda.html">Tienda</a> <span class="separator">/</span> 
+            <span class="current">Carrito</span>
+        </div>
+    </div>
+
+    <section class="cart-header container">
+        <h1>TU CARRITO</h1>
+    </section>
+
+    <main class="cart-container container">
+        
+        <div class="cart-items-list">
+            
+            <div class="cart-item">
+                <img src="assets/01.png" alt="Edición 00" class="cart-item-img">
+                <div class="cart-item-details">
+                    <h3>EDICIÓN 00: EL INICIO</h3>
+                    <p class="cart-item-price">$ 250.00 MXN</p>
+                </div>
+                <div class="quantity-box">
+                    <button class="qty-btn">-</button>
+                    <input type="number" value="1" min="1" class="qty-input">
+                    <button class="qty-btn">+</button>
+                </div>
+                <button class="remove-item-btn" aria-label="Eliminar producto"><i class="fa-solid fa-trash"></i></button>
+            </div>
+
+            <div class="cart-item">
+                <img src="assets/02.png" alt="Edición 01" class="cart-item-img">
+                <div class="cart-item-details">
+                    <h3>EDICIÓN 01: EL LIDERAZGO</h3>
+                    <p class="cart-item-price">$ 250.00 MXN</p>
+                </div>
+                <div class="quantity-box">
+                    <button class="qty-btn">-</button>
+                    <input type="number" value="1" min="1" class="qty-input">
+                    <button class="qty-btn">+</button>
+                </div>
+                <button class="remove-item-btn"><i class="fa-solid fa-trash"></i></button>
+            </div>
+
+        </div>
+
+        <div class="cart-summary-box">
+            <h2>RESUMEN</h2>
+            
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>$ 500.00 MXN</span>
+            </div>
+            <div class="summary-row">
+                <span>Envío</span>
+                <span class="envio-text">Calculado en el siguiente paso</span>
+            </div>
+            
+            <div class="summary-total">
+                <span>Total</span>
+                <span>$ 500.00 MXN</span>
+            </div>
+
+            <button class="btn-checkout">PROCEDER AL PAGO</button>
+            <a href="tienda.html" class="continue-shopping">Seguir comprando</a>
+        </div>
+
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            
+            <div class="footer-brand">
+                <img src="assets/Iso_logo_O_blanco.svg" alt="ISO Logo Blanco" class="footer-logo">
+                <h2>Contáctanos</h2>
+                <div class="social-icons">
+    <a href="https://www.facebook.com/profile.php?id=61574200675728" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+    
+    <a href="https://www.youtube.com/@ISOMagzn" target="_blank" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    
+    <a href="https://wa.me/525579203965" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    
+    <a href="https://www.instagram.com/iso.mgzn/" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+</div>
+            </div>
+
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4>¿Necesitas contactarnos?</h4>
+                    <a href="#">Colaboraciones</a>
+                    <a href="https://wa.me/525579203965" target="_blank">WhatsApp</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Sobre ISO Magazine</h4>
+                    <a href="#">Nuestra historia</a>
+                    <a href="#">Patrocinios</a>
+                </div>
+                <div class="footer-col">
+                    <h4>De tu interés</h4>
+                    <a href="#">Últimas noticias</a>
+                    <a href="#">Blog de diseño</a>
+                    <a href="#">Nuestra edición</a>
+                    <a href="#">Puntos de venta</a>
+                </div>
+            </div>
+
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 ISO Magazine. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
