@@ -1196,3 +1196,51 @@ body {
 .auth-footer a:hover {
     color: #555;
 }
+
+/* =========================================
+   VERSIÓN MÓVIL (MEDIA QUERIES)
+   ========================================= */
+
+/* Por defecto, en la computadora escondemos el botón de hamburguesa */
+.menu-toggle {
+    display: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #000; /* Cámbialo si tu fondo es oscuro */
+}
+
+/* Cuando la pantalla mida 768px o menos (tamaño tablet/celular) */
+@media (max-width: 768px) {
+    
+    /* 1. Mostramos el botón de hamburguesa */
+    .menu-toggle {
+        display: block;
+    }
+
+    /* 2. Escondemos los links normales y los preparamos para el menú desplegable */
+    .nav-links {
+        position: absolute;
+        top: 80px; /* Ajusta esto dependiendo de qué tan alto sea tu header */
+        left: -100%; /* Lo escondemos fuera de la pantalla hacia la izquierda */
+        flex-direction: column;
+        background-color: #fff; /* Fondo del menú desplegable */
+        width: 100%;
+        text-align: center;
+        transition: 0.4s ease; /* Para que entre suavemente */
+        box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        padding: 20px 0;
+        gap: 20px;
+        z-index: 999;
+    }
+
+    /* 3. Cuando agreguemos esta clase con JavaScript, el menú entra a la pantalla */
+    .nav-links.active {
+        left: 0;
+    }
+
+    /* Ajuste para que el botón de suscribirse y carrito se vean bien en vertical */
+    .nav-links .btn-suscribirse {
+        width: 80%;
+        margin: 0 auto;
+    }
+}

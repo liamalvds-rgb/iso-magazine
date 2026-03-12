@@ -12,10 +12,10 @@
 
     <header class="main-header">
         <div class="logo">
-            <a href="index.html">
-                <img src="assets/logo_ISO.svg" alt="ISO Logo"> </div>
-            </a>
-        <nav class="nav-links">
+            <a href="index.html"><img src="assets/logo_ISO.svg" alt="ISO Logo"></a>
+        </div>
+        
+        <nav class="nav-links" id="nav-links">
             <a href="mis-ediciones.html">MIS EDICIONES</a>
             <a href="portadas.html">PORTADAS</a>
             <a href="galeria.html">GALERÍA</a>
@@ -23,6 +23,10 @@
             <a href="suscribirse.html" class="btn-suscribirse">SUSCRIBIRSE</a>
             <a href="carrito.html" class="cart-icon" aria-label="Carrito de compras"><i class="fa-solid fa-cart-shopping"></i></a>
         </nav>
+
+        <div class="menu-toggle" id="mobile-menu">
+            <i class="fa-solid fa-bars"></i>
+        </div>
     </header>
 
     <section class="hero-section container">
@@ -150,6 +154,26 @@
                 track.style.transition = 'transform 0.4s ease-in-out';
                 track.style.transform = 'translateX(0)';
             }, 10);
+        });
+    </script>
+    <script>
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navLinks = document.getElementById('nav-links');
+
+        // Escucha el clic en el menú de hamburguesa
+        mobileMenu.addEventListener('click', () => {
+            // Activa o desactiva la clase 'active' que hicimos en CSS
+            navLinks.classList.toggle('active');
+            
+            // Opcional: Cambia el ícono de tres rayitas a una "X" cuando está abierto
+            const icon = mobileMenu.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
         });
     </script>
 </body>
